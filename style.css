@@ -1,0 +1,395 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    justify-content: space-between;
+}
+
+.left-section {
+    align-items: center;
+}
+
+.right-section {
+    align-items: center;
+}
+
+.nav {
+    padding: 0 40px; 
+    background: #041F4A;
+    color: white;
+    align-items: center;         
+    height: 60px;                
+}
+
+.button-yellow {
+    background: #FFE500;
+    margin-left: 12px;
+    border: none;                
+    border-radius: 10px;
+    padding: 6px 12px;           
+    font-weight: bold;
+    font-size: 8px;
+    cursor: pointer;
+}
+
+.nav-link-custom {
+    color: #FFFFFF;              
+    text-decoration: none;       
+    font-size: 14px;             
+    font-weight: 700;            
+    display: inline-flex;        
+    align-items: center;         
+    position: relative;          
+    transition: color 0.2s;      
+}
+
+.nav-link-custom:hover {
+    color: #F6F6F6;              
+    text-decoration: underline;  
+}
+
+/* 4. NEW: This automatically creates the vertical separation lines! */
+.nav-link-custom:not(:last-child)::after {
+    content: "";                 
+    width: 1px;                  
+    height: 14px;               
+    background-color: rgba(255, 255, 255, 0.3); 
+    margin-left: 15px;           
+    margin-right: 15px;         
+    display: inline-block;
+}
+/* Container for the whole trending white section */
+.trending-banner {
+    background-color: #F6F6F6;    
+    padding: 10px 40px;
+    gap: 20px;                     
+    border-bottom: 1px solid #DCDCDC;
+    overflow: hidden;
+}
+
+/* Individual Card Setup */
+.trending-card {
+    background: #FFFFFF;           /
+    padding: 12px;
+    border-radius: 4px;
+    flex: 1;                       
+    justify-content: space-between;
+    align-items: center;
+    max-width: 380px;
+}
+
+/* Card Text Styling */
+.card-text h4 {
+    margin: 0 0 4px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #052962;               
+}
+
+.card-text p {
+    margin: 0;
+    font-family: Georgia, serif;   /* Serif styling for quote descriptions */
+    font-size: 13px;
+    color: #333333;
+    line-height: 1.3;
+}
+
+/* Perfect Circular Image Shapes */
+.circle-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;            /* setting border-radius to 50% turns any square into a perfect circle */
+    object-fit: cover;             /* Ensures image doesn't stretch or warp */
+    margin-left: 10px;
+}
+/* Container for the logo and category list */
+.main-branding-bar {
+    background-color: #041F4A;     /* The core Guardian deep navy blue */
+    padding: 0 40px;
+    justify-content: space-between;
+    align-items: flex-end;         /* Pushes text items cleanly to align at the bottom edge */
+    height: 140px;                 /* Deep container to allow space for the huge logo stacking */
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- LEFT SIDE: Navigation Category Tabs --- */
+.main-sections {
+    list-style: none;              /* Clears out default bullet points */
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    gap: 12px;                     /* Spacing between columns */
+}
+
+.section-item a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Georgia, serif;   /* Editorial serif look */
+    font-size: 22px;               /* Large, readable category title text */
+    font-weight: 900;              /* Chunky heavy weight text */
+    padding: 10px 14px 18px 14px;  /* Thick bottom padding to sit on the horizon */
+    display: block;
+    border-bottom: 4px solid transparent; /* Hidden line placeholder for hover effect */
+    transition: all 0.15s ease-in-out;
+}
+
+/* Hover & Active States */
+.section-item a:hover {
+    color: #FFE500;                /* Switches text color to theme yellow */
+}
+
+/* The active "News" tab has a persistent red line underneath it */
+.section-item.active a {
+    border-bottom: 4px solid #E0462B; /* The exact red accent marker used for News */
+}
+
+/* --- THE YELLOW CIRCULAR MENU BUTTON --- */
+.menu-circle-container {
+    padding-bottom: 16px;
+    margin-left: 8px;
+}
+
+.menu-yellow-circle {
+    background-color: #FFE500;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;            /* Flawless circle */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;                      /* Spaces out the inner menu stripes */
+}
+
+/* The three dark lines inside the burger icon */
+.menu-yellow-circle .bar {
+    width: 16px;
+    height: 2px;
+    background-color: #041F4A;
+    display: block;
+}
+
+/* --- RIGHT SIDE: The Huge Logo Typographic Layout --- */
+.brand-logo-container {
+    padding-bottom: 10px;          /* Makes logo stay closely aligned above the baseline grid */
+}
+
+.guardian-logo-text {
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    font-size: 54px;               /* Large typographic display size */
+    font-weight: 900;
+    line-height: 0.85;             /* Tight lines so "The" and "Guardian" nest snugly */
+    margin: 0;
+    letter-spacing: -3px;          /* Overlaps letters precisely to form their custom branding mark */
+    text-align: right;
+}
+/* Container holding the left and right layout blocks */
+.news-grid-container {
+    background-color: #FFFFFF;
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Left column takes 2/3 of space, right takes 1/3 */
+    gap: 30px;                     /* Generous gap between columns */
+    border-bottom: 2px solid #041F4A;
+}
+
+/* --- LEFT COLUMN: HERO STORY --- */
+.hero-story-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hero-image-box {
+    width: 100%;
+    height: 380px;                 /* Fixed height to keep layout uniform */
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* Crops image nicely without distortion */
+}
+
+/* The iconic red live alert box */
+.live-badge {
+    background-color: #CC0000;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 2px;
+    display: inline-block;
+    width: fit-content;
+}
+
+.hero-title {
+    font-family: Georgia, serif;
+    font-size: 32px;               /* Huge prominent header */
+    font-weight: 800;
+    color: #052962;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.hero-description {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #444444;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- RIGHT COLUMN: SIDE STORIES --- */
+.side-stories-stack {
+    flex-direction: column;        /* Stacks secondary stories vertically */
+    gap: 20px;
+}
+
+.side-story-card {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #DCDCDC; /* Separator lines between stacked stories */
+}
+
+.side-story-card:last-child {
+    border-bottom: none;           /* Removes separator line below the last story */
+}
+
+.side-story-title {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #052962;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.side-story-title:hover {
+    color: #CC0000;                /* Soft red hover highlight */
+}
+
+/* Common time stamp styling */
+.story-time {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #757575;
+}
+/* --- THE REAL GUARDIAN FOOTER STRUCTURE --- */
+.site-footer {
+    background-color: #041F4A;       /* Standard deep Guardian blue */
+    padding: 0 40px 40px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+}
+
+/* 1. Bottom Nav Row with colored top borders */
+.footer-nav-row {
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+.footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav-item a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 12px 18px;
+    display: inline-block;
+    border-top: 4px solid transparent; /* Target hover state placement */
+    transition: all 0.1s ease;
+}
+
+/* Guardian Color-Coded Hover Accent Rules */
+.footer-nav-item.news-accent a:hover { border-top: 4px solid #E0462B; }
+.footer-nav-item.opinion-accent a:hover { border-top: 4px solid #E05E00; }
+.footer-nav-item.sport-accent a:hover { border-top: 4px solid #00B2FF; }
+.footer-nav-item.culture-accent a:hover { border-top: 4px solid #A184E6; }
+.footer-nav-item.lifestyle-accent a:hover { border-top: 4px solid #F07E91; }
+
+
+
+/* 2. Directory Links Grid (4 columns) */
+.footer-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.directory-column h4 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    color: #FFE500; /* Gold column headers */
+}
+
+.directory-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.directory-column li {
+    margin-bottom: 10px;
+}
+
+.directory-column a {
+    color: #DCDCDC;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.directory-column a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* 3. Bottom Brand & Copyright Row */
+.footer-brand-row {
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.footer-brand-logo {
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin: 0;
+}
+
+.footer-copyright p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
